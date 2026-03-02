@@ -1,0 +1,23 @@
+<component name="ArtifactManager">
+  <artifact type="exploded-war" name="OceanViewResort:war exploded">
+    <output-path>$PROJECT_DIR$/out/artifacts/OceanViewResort_war_exploded</output-path>
+    <root id="root">
+      <element id="directory" name="WEB-INF">
+        <element id="directory" name="classes">
+          <element id="module-output" name="OceanViewResort" />
+        </element>
+        <element id="directory" name="lib">
+          <element id="library" level="project" name="mysql-connector-j-9.6.0" />
+        </element>
+      </element>
+      <element id="javaee-facet-resources" facet="OceanViewResort/web/Web" />
+      <element id="directory" name="jsp">
+        <element id="file-copy" path="$PROJECT_DIR$/web/jsp/customerDashboard.jsp" />
+        <element id="file-copy" path="$PROJECT_DIR$/web/jsp/index.jsp" />
+        <element id="file-copy" path="$PROJECT_DIR$/web/jsp/login.jsp" />
+        <element id="file-copy" path="$PROJECT_DIR$/web/jsp/register.jsp" />
+        <element id="file-copy" path="$PROJECT_DIR$/web/jsp/staffDashboard.jsp" />
+      </element>
+    </root>
+  </artifact>
+</component>
