@@ -10,7 +10,6 @@ import java.sql.ResultSet;
 
 public class UserDAO {
 
-
     public boolean registerUser(User user) {
 
         String sql =
@@ -18,7 +17,7 @@ public class UserDAO {
                         "VALUES(?,?,?,?,?,?)";
 
         try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+             PreparedStatement ps = con.prepareStatement(sql, java.sql.Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setString(1, user.getFirstName());
             ps.setString(2, user.getLastName());
@@ -27,15 +26,24 @@ public class UserDAO {
             ps.setString(5, user.getPhone());
             ps.setString(6, user.getRole());
 
-            return ps.executeUpdate() > 0;
+            int affected = ps.executeUpdate();
+
+            if (affected > 0) {
+                // Get the auto-generated user ID from the database
+                ResultSet keys = ps.getGeneratedKeys();
+                if (keys.next()) {
+                    user.setUserId(keys.getInt(1));
+                }
+                return true;
+            }
 
         } catch (Exception e) {
             System.out.println("DATABASE ERROR:");
             e.printStackTrace();
-            return false;
         }
-    }
 
+        return false;
+    }
 
     public boolean emailExists(String email) {
 
@@ -56,26 +64,20 @@ public class UserDAO {
     }
 
     public User loginUser(String email, String password) {
-
         String sql = "SELECT * FROM users WHERE email=?";
-
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, email);
-
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
-
                 String storedHash = rs.getString("password");
-
-
                 if (!PasswordUtil.checkPassword(password, storedHash)) {
                     return null;
                 }
-
                 return new User(
+                        rs.getInt("id"),
                         rs.getString("first_name"),
                         rs.getString("last_name"),
                         rs.getString("email"),
@@ -84,11 +86,9 @@ public class UserDAO {
                         rs.getString("role")
                 );
             }
-
         } catch (Exception e) {
             e.printStackTrace();
         }
-
         return null;
     }
 }
