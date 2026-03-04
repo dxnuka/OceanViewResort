@@ -73,6 +73,10 @@
       color:#D4AF37;
       text-decoration:none;
     }
+
+    .status-PENDING { color: orange; font-weight:bold; }
+    .status-APPROVED { color: lightgreen; font-weight:bold; }
+    .status-DECLINED { color: #ff6b6b; font-weight:bold; }
   </style>
 </head>
 <body>
@@ -83,6 +87,15 @@
 
   <h2>All Reservations</h2>
 
+  <form method="get" action="${pageContext.request.contextPath}/staffDashboard">
+    <select name="status" onchange="this.form.submit()">
+      <option value="">All</option>
+      <option value="PENDING" ${selectedStatus == 'PENDING' ? 'selected' : ''}>Pending</option>
+      <option value="APPROVED" ${selectedStatus == 'APPROVED' ? 'selected' : ''}>Approved</option>
+      <option value="DECLINED" ${selectedStatus == 'DECLINED' ? 'selected' : ''}>Declined</option>
+    </select>
+  </form>
+
   <c:choose>
     <c:when test="${not empty allReservations}">
       <table>
@@ -90,10 +103,12 @@
           <th>ID</th>
           <th>Guest</th>
           <th>Room</th>
+          <th>Type</th>
           <th>Dates</th>
           <th>Status</th>
           <th>Message</th>
           <th>Action</th>
+          <th>Time</th>
         </tr>
 
         <c:forEach var="res" items="${allReservations}">
@@ -101,10 +116,14 @@
             <td><c:out value="${res.reservationId}" /></td>
             <td><c:out value="${res.guestName != null ? res.guestName : 'Unknown'}" /></td>
             <td><c:out value="${res.roomNumber != null ? res.roomNumber : 'N/A'}" /></td>
+            <td><c:out value="${res.roomType != null ? res.roomType : 'N/A'}" /></td>
+
             <td>
               <c:out value="${res.checkIn}" /> - <c:out value="${res.checkOut}" />
             </td>
-            <td><c:out value="${res.status != null ? res.status : '-'}" /></td>
+            <td class="status-${res.status}">
+              <c:out value="${res.status != null ? res.status : '-'}" />
+            </td>
             <td><c:out value="${res.message != null ? res.message : '-'}" /></td>
             <td>
               <c:if test="${res.status == 'PENDING'}">
@@ -115,6 +134,9 @@
                   <button name="action" value="decline" class="decline">Decline</button>
                 </form>
               </c:if>
+            </td>
+            <td>
+              <c:out value="${res.createdAt != null ? res.createdAt : '-'}" />
             </td>
           </tr>
         </c:forEach>

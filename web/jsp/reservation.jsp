@@ -69,20 +69,23 @@
       <h2>Your Reservations</h2>
       <table>
         <tr>
-          <th>ID</th><th>Room</th><th>Check In</th><th>Check Out</th><th>Status</th><th>Message</th><th>Bill</th>
+          <th>ID</th><th>Room</th><th>Type</th><th>Check In</th><th>Check Out</th><th>Status</th><th>Message</th><th>Bill</th>
         </tr>
         <c:forEach var="res" items="${reservations}">
           <tr>
-            <td>${res.reservationId}</td>
-            <td>${res.roomNumber}</td>
-            <td>${res.checkIn}</td>
-            <td>${res.checkOut}</td>
-            <td class="status-${res.status.toLowerCase()}">${res.status}</td>
-            <td>${res.message}</td>
+            <td><c:out value="${res.reservationId}" /></td>
+            <td><c:out value="${res.roomNumber}" /></td>
+            <td><c:out value="${res.roomType}" /></td>
+            <td><c:out value="${res.checkIn}" /></td>
+            <td><c:out value="${res.checkOut}" /></td>
+            <td class="status-${res.status.toLowerCase()}"><c:out value="${res.status}" /></td>
+            <td><c:out value="${res.message}" /></td>
             <td>
-              <c:if test="${res.status == 'APPROVED'}">
-                <a href="${pageContext.request.contextPath}/bill?id=${res.reservationId}">View Bill</a>
+            <td>
+              <c:if test="${res.status == 'APPROVED' && res.billId != null}">
+                <a href="${pageContext.request.contextPath}/bill?id=${res.billId}">View Bill</a>
               </c:if>
+            </td>
             </td>
           </tr>
         </c:forEach>

@@ -1,6 +1,7 @@
 package com.oceanview.model;
 
 import java.sql.Date;
+import java.sql.Timestamp;
 
 public class Reservation {
 
@@ -47,4 +48,17 @@ public class Reservation {
     private String guestName;
     public String getGuestName() { return guestName; }
     public void setGuestName(String guestName) { this.guestName = guestName; }
+
+    private Timestamp createdAt;
+
+    public Timestamp getCreatedAt() { return createdAt; }
+    public void setCreatedAt(Timestamp createdAt) { this.createdAt = createdAt; }
+
+    private String roomType;
+    public String getRoomType() { return roomType; }
+    public void setRoomType(String roomType) { this.roomType = roomType; }
+
+    private Integer billId;
+    public Integer getBillId() { return billId; }
+    public void setBillId(Integer billId) { this.billId = billId; }
 }

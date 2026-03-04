@@ -1,60 +1,88 @@
 package com.oceanview.servlet;
 
-import com.oceanview.database.DBConnection;
+import com.oceanview.dao.BillDAO;
+import com.oceanview.model.Bill;
+import com.oceanview.model.User;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.*;
+
 import java.io.IOException;
-import java.sql.*;
 
 @WebServlet("/bill")
 public class BillServlet extends HttpServlet {
 
-    protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response)
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        int reservationId =
-                Integer.parseInt(request.getParameter("id"));
+        User user = (User) request.getSession().getAttribute("loggedUser");
+        if (user == null) {
+            response.sendRedirect(request.getContextPath() + "/jsp/login.jsp");
+            return;
+        }
 
-        String sql =
-                "SELECT r.*, rm.price_per_night, rm.number " +
-                        "FROM reservations r " +
-                        "JOIN rooms rm ON r.room_id=rm.room_id " +
-                        "WHERE r.reservation_id=?";
+        BillDAO billDAO = new BillDAO();
+        String idParam = request.getParameter("id");
 
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        if (idParam != null) {
+            // Show single bill by BILL ID (not reservation ID)
+            int billId = Integer.parseInt(idParam);
+            Bill bill = billDAO.getBillById(billId); // <-- UPDATED METHOD
 
-            ps.setInt(1, reservationId);
-            ResultSet rs = ps.executeQuery();
+            if (bill != null) {
+                // Only allow owner or staff
+                if (user.getUserId() != bill.getCustomerId() && !"STAFF".equalsIgnoreCase(user.getRole())) {
+                    response.sendError(HttpServletResponse.SC_FORBIDDEN, "You cannot view this bill.");
+                    return;
+                }
 
-            if (rs.next()) {
+                // Compute total including additional charges
+                double roomCharge = bill.getRatePerNight() * bill.getNights();
+                double additionalCharges = bill.getAdditionalCharges();
+                double total = roomCharge + additionalCharges;
 
-                Date in = rs.getDate("check_in");
-                Date out = rs.getDate("check_out");
-
-                long nights = (out.getTime() - in.getTime())
-                        / (1000 * 60 * 60 * 24);
-
-                double rate = rs.getDouble("price_per_night");
-                double total = nights * rate;
-
-                request.setAttribute("roomNumber", rs.getInt("number"));
-                request.setAttribute("nights", nights);
-                request.setAttribute("rate", rate);
+                request.setAttribute("bill", bill);
+                request.setAttribute("roomCharge", roomCharge);
+                request.setAttribute("additionalCharges", additionalCharges);
                 request.setAttribute("total", total);
-                request.setAttribute("status", rs.getString("status"));
 
-                request.getRequestDispatcher("bill.jsp")
-                        .forward(request, response);
+                request.getRequestDispatcher("/jsp/bill.jsp").forward(request, response);
+            } else {
+                response.sendError(HttpServletResponse.SC_NOT_FOUND, "Bill not found.");
             }
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        } else {
+            // Staff view all bills
+            if (!"STAFF".equalsIgnoreCase(user.getRole())) {
+                response.sendRedirect(request.getContextPath() + "/jsp/login.jsp");
+                return;
+            }
+
+            String statusFilter = request.getParameter("status"); // PAID/UNPAID
+            java.util.List<Bill> bills = billDAO.getAllBills(statusFilter);
+            request.setAttribute("bills", bills);
+            request.setAttribute("selectedStatus", statusFilter);
+            request.getRequestDispatcher("/jsp/staffBills.jsp").forward(request, response);
         }
+    }
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        // Only staff can update bill status
+        User user = (User) request.getSession().getAttribute("loggedUser");
+        if (user == null || !"STAFF".equalsIgnoreCase(user.getRole())) {
+            response.sendRedirect(request.getContextPath() + "/jsp/login.jsp");
+            return;
+        }
+
+        int billId = Integer.parseInt(request.getParameter("billId"));
+        String status = request.getParameter("status"); // PAID or UNPAID
+
+        BillDAO billDAO = new BillDAO();
+        billDAO.updateBillStatus(billId, status);
+
+        response.sendRedirect(request.getContextPath() + "/bill");
     }
 }

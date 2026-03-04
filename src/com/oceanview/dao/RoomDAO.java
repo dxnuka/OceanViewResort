@@ -77,4 +77,28 @@ public class RoomDAO {
         }
         return rooms;
     }
+
+    // Get a single room by ID
+    public Room getRoomById(int roomId) {
+        String sql = "SELECT * FROM rooms WHERE room_id=?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, roomId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                Room room = new Room();
+                room.setRoomId(rs.getInt("room_id"));
+                room.setType(rs.getString("type"));
+                room.setNumber(rs.getInt("number"));
+                room.setPricePerNight(rs.getDouble("price_per_night"));
+                return room;
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null; // not found
+    }
 }
