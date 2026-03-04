@@ -111,7 +111,7 @@ public class ReservationDAO {
         String sql = "SELECT r.reservation_id, r.user_id, r.room_id, r.check_in, r.check_out, " +
                 "r.status, r.message, u.first_name, u.last_name, rm.number " +
                 "FROM reservations r " +
-                "LEFT JOIN users u ON r.user_id = u.user_id " +
+                "LEFT JOIN users u ON r.user_id = u.id " +
                 "LEFT JOIN rooms rm ON r.room_id = rm.room_id";
 
         System.out.println("DEBUG: Running SQL for staff dashboard");

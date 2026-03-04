@@ -3,7 +3,7 @@
     <a href="index.jsp" class="navbar-brand">
         <img src="../images/logo/lb.png" alt="OceanView Resort Logo" />
     </a>
-    <a href="jsp/staffDashboard.jsp" class="dashboard-btn">Dashboard</a>
+    <a href="<%=request.getContextPath()%>/staffDashboard" class="dashboard-btn">Dashboard</a>
 </nav>
 
 <style>

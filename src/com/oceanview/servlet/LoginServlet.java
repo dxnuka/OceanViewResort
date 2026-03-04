@@ -36,21 +36,16 @@ public class LoginServlet extends HttpServlet {
 
             HttpSession session = req.getSession(true);
 
-            // 🔥 Store entire user object
             session.setAttribute("loggedUser", user);
-
-            // Optional (not required since role is inside User)
-            session.setAttribute("role", user.getRole());
-
-            // Optional but recommended
-            session.setMaxInactiveInterval(30 * 60); // 30 minutes
+            session.setMaxInactiveInterval(30 * 60);
 
             if ("STAFF".equalsIgnoreCase(user.getRole())) {
-                resp.sendRedirect(req.getContextPath()
-                        + "/jsp/staffDashboard.jsp");
+
+                resp.sendRedirect(req.getContextPath() + "/staffDashboard");
+
             } else {
-                resp.sendRedirect(req.getContextPath()
-                        + "/jsp/customerDashboard.jsp");
+
+                resp.sendRedirect(req.getContextPath() + "/reservation");
             }
 
         } else {

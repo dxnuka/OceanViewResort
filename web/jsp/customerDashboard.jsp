@@ -7,6 +7,7 @@
     response.sendRedirect(request.getContextPath() + "/jsp/login.jsp");
     return;
   }
+
 %>
 
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
