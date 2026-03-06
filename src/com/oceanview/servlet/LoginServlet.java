@@ -22,23 +22,36 @@ public class LoginServlet extends HttpServlet {
         String email = req.getParameter("email");
         String password = req.getParameter("password");
 
+        if (email == null || password == null
+                || email.isEmpty() || password.isEmpty()) {
+
+            resp.sendRedirect(req.getContextPath()
+                    + "/jsp/login.jsp?error=empty");
+            return;
+        }
+
         User user = dao.loginUser(email, password);
 
         if (user != null) {
 
-            HttpSession session = req.getSession();
-            session.setAttribute("loggedUser", user);
-            session.setAttribute("role", user.getRole());
+            HttpSession session = req.getSession(true);
 
+            session.setAttribute("loggedUser", user);
+            session.setMaxInactiveInterval(30 * 60);
 
             if ("STAFF".equalsIgnoreCase(user.getRole())) {
-                resp.sendRedirect(req.getContextPath() + "/jsp/staffDashboard.jsp");
+
+                resp.sendRedirect(req.getContextPath() + "/staffDashboard");
+
             } else {
-                resp.sendRedirect(req.getContextPath() + "/jsp/customerDashboard.jsp");
+
+                resp.sendRedirect(req.getContextPath() + "/customerDashboard");
             }
+
         } else {
 
-            resp.sendRedirect(req.getContextPath() + "/jsp/login.jsp?error=invalid");
+            resp.sendRedirect(req.getContextPath()
+                    + "/jsp/login.jsp?error=invalid");
         }
     }
 }

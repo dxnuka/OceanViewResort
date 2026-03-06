@@ -2,36 +2,30 @@ package com.oceanview.database;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 
 public class DBConnection {
 
-    private static Connection connection;
-
     private DBConnection() {}
 
-    public static Connection getConnection() {
-
+    public static Connection getConnection() throws SQLException {
         try {
 
-            if (connection == null || connection.isClosed()) {
+            Class.forName("com.mysql.cj.jdbc.Driver");
 
+            Connection connection = DriverManager.getConnection(
+                    "jdbc:mysql://localhost:3306/ocean_view_resort?useSSL=false&serverTimezone=UTC",
+                    "root",
+                    "root123"
+            );
 
-                Class.forName("com.mysql.cj.jdbc.Driver");
+            System.out.println("DEBUG: Database Connected Successfully!");
+            return connection;
 
-
-                connection = DriverManager.getConnection(
-                        "jdbc:mysql://localhost:3306/ocean_view_resort",
-                        "root",
-                        "root123"
-                );
-
-                System.out.println("Database Connected Successfully!");
-            }
-
-        } catch (Exception e) {
+        } catch (ClassNotFoundException e) {
+            System.err.println("ERROR: MySQL Driver not found!");
             e.printStackTrace();
+            throw new SQLException(e);
         }
-
-        return connection;
     }
 }

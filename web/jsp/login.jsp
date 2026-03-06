@@ -4,7 +4,7 @@
   <title>OceanView Resort Login</title>
 
   <style>
-    /* ===== GLOBAL ===== */
+
     html, body {
       margin: 0;
       padding: 0;
@@ -16,7 +16,61 @@
       flex-direction: column;
     }
 
-    /* ===== NAVBAR ===== */
+
+    .error-popup {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      min-width: 350px;
+      background: linear-gradient(135deg, #8B0000, #B22222);
+      color: #fff;
+      padding: 18px 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      z-index: 2000;
+      opacity: 0;
+      transition: all 0.6s cubic-bezier(.68,-0.55,.27,1.55);
+      backdrop-filter: blur(6px);
+    }
+
+    .error-popup.show {
+      top: 40px;
+      opacity: 1;
+    }
+
+    .error-icon {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .error-message {
+      flex: 1;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .error-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      width: 100%;
+      background: rgba(255,255,255,0.4);
+      animation: shrink 4s linear forwards;
+      border-radius: 0 0 12px 12px;
+    }
+
+    @keyframes shrink {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+
+
+
     .navbar {
       position: relative;
       width: 100%;
@@ -39,7 +93,7 @@
       filter: drop-shadow(0 0 6px #001f5c);
     }
 
-    /* ===== LOGIN CARD ===== */
+
     .card {
       width: 400px;
       margin: 100px auto;
@@ -107,12 +161,12 @@
       box-shadow: 0 8px 20px rgba(212,175,55,0.6);
     }
 
-    /* ===== REGISTER LINK ===== */
+
     .register-link {
       display: block;
       margin-top: 15px;
       font-size: 14px;
-      color: #0A194A; /* dark color for luxury feel */
+      color: #0A194A;
       text-decoration: none;
       font-weight: bold;
       transition: color 0.3s ease;
@@ -130,7 +184,7 @@
       }
     }
 
-    /* ===== FOOTER ===== */
+
     footer {
       background: #0A194A;
       color: #D4AF37;
@@ -182,15 +236,22 @@
   </style>
 </head>
 <body>
+<div id="errorPopup" class="error-popup">
+  <div class="error-icon">⚠</div>
+  <div class="error-message">
+    Invalid credentials. Please check your email and password.
+  </div>
+  <div class="error-progress"></div>
+</div>
 
-<!-- ===== NAVBAR ===== -->
+
 <nav class="navbar">
   <a href="index.jsp" class="navbar-brand">
     <img src="../images/logo/lb.png" alt="OceanView Resort Logo" />
   </a>
 </nav>
 
-<!-- ===== LOGIN CARD ===== -->
+
 <div class="card">
   <h2>Login</h2>
   <form action="../login" method="post">
@@ -201,7 +262,7 @@
   <a href="register.jsp" class="register-link">Don't have an account? Register</a>
 </div>
 
-<!-- ===== FOOTER ===== -->
+
 <footer>
   <div class="footer-container">
     <div class="footer-left">
@@ -224,6 +285,27 @@
     </div>
   </div>
 </footer>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const error = params.get("error");
+
+  if (error === "invalid") {
+    const popup = document.getElementById("errorPopup");
+
+
+    setTimeout(() => {
+      popup.classList.add("show");
+    }, 200);
+
+
+    setTimeout(() => {
+      popup.classList.remove("show");
+    }, 4200);
+
+
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+</script>
 
 </body>
 </html>
