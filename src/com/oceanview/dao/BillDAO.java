@@ -9,7 +9,7 @@ import java.util.List;
 
 public class BillDAO {
 
-    // ✅ Create bill with full pricing breakdown
+
     public int createBill(int reservationId,
                           int userId,
                           long nights,
@@ -47,7 +47,7 @@ public class BillDAO {
         return billId;
     }
 
-    // ✅ Prevent duplicate bills
+
     public boolean billExistsForReservation(int reservationId) {
         String sql = "SELECT bill_id FROM bills WHERE reservation_id = ?";
         try (Connection con = DBConnection.getConnection();
@@ -63,7 +63,7 @@ public class BillDAO {
         return false;
     }
 
-    // ✅ Get bill by BILL ID
+
     public Bill getBillById(int billId) {
 
         String sql = "SELECT b.*, r.check_in, r.check_out, r.user_id, " +
@@ -119,7 +119,7 @@ public class BillDAO {
         return null;
     }
 
-    // ✅ Staff view all bills
+
     public List<Bill> getAllBills(String statusFilter) {
 
         List<Bill> list = new ArrayList<>();

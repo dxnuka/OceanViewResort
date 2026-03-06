@@ -11,17 +11,16 @@ public class Bill {
     private String customerName;
     private int roomNumber;
     private double totalAmount;
-    private double additionalCharges; // extra charges if any
-    private double ratePerNight;      // room rate
-    private int nights;               // number of nights
-    private Date checkIn;             // check-in date
-    private Date checkOut;            // check-out date
-    private String status;            // PAID or UNPAID
+    private double additionalCharges;
+    private double ratePerNight;
+    private int nights;
+    private Date checkIn;
+    private Date checkOut;
+    private String status;
     private Timestamp createdAt;
 
     public Bill() {}
 
-    // Getters and Setters
     public int getBillId() { return billId; }
     public void setBillId(int billId) { this.billId = billId; }
 

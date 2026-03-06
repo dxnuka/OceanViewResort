@@ -5,7 +5,7 @@
     <title>OceanView Resort - Register</title>
 
     <style>
-        /* ===== GLOBAL ===== */
+
         html, body {
             margin: 0;
             padding: 0;
@@ -16,7 +16,7 @@
             background: url('../images/r1.jpg') center center / cover no-repeat;
         }
 
-        /* ===== NAVBAR ===== */
+
         .navbar {
             position: relative;
             width: 100%;
@@ -39,7 +39,7 @@
             filter: drop-shadow(0 0 6px #001f5c);
         }
 
-        /* ===== REGISTRATION FORM ===== */
+
         .container {
             width: 450px;
             max-width: 90%;
@@ -73,11 +73,11 @@
 
         input, button {
             width: 100%;
-            box-sizing: border-box; /* ensures padding is included in width */
+            box-sizing: border-box;
         }
 
         input {
-            padding: 14px 16px; /* inner spacing for text */
+            padding: 14px 16px;
             border: 1px solid #D4AF37;
             border-radius: 8px;
             font-size: 16px;
@@ -146,7 +146,7 @@
             }
         }
 
-        /* ===== FOOTER ===== */
+
         footer {
             background: #0A194A;
             color: #D4AF37;
@@ -200,14 +200,13 @@
 
 <body>
 
-<!-- ===== NAVBAR ===== -->
+
 <nav class="navbar">
     <a href="index.jsp" class="navbar-brand">
         <img src="../images/logo/lb.png" alt="OceanView Resort Logo" />
     </a>
 </nav>
 
-<!-- ===== REGISTRATION FORM ===== -->
 <div class="container">
     <h2>OceanView Resort Registration</h2>
 
@@ -231,7 +230,7 @@
     <a href="login.jsp" class="footer-link">Already registered? Login</a>
 </div>
 
-<!-- ===== FOOTER ===== -->
+
 <footer>
     <div class="footer-container">
         <div class="footer-left">

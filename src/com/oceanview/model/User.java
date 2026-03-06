@@ -9,7 +9,7 @@ public class User {
     private String phone;
     private String role;
 
-    // Constructor for existing users with userId
+
     public User(int userId, String firstName, String lastName,
                 String email, String password,
                 String phone, String role) {
@@ -22,7 +22,7 @@ public class User {
         this.role = role;
     }
 
-    // Constructor for registration (no userId yet)
+
     public User(String firstName, String lastName,
                 String email, String password,
                 String phone, String role) {

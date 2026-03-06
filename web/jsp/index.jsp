@@ -3,7 +3,7 @@
     <a href="index.jsp" class="navbar-brand">
         <img src="../images/logo/lb.png" alt="OceanView Resort Logo" />
     </a>
-    <a href="<%=request.getContextPath()%>/staffDashboard" class="dashboard-btn">Dashboard</a>
+    <a href="<%=request.getContextPath()%>/staffDashboard" class="dashboard-btn">Reservations</a>
 </nav>
 
 <style>
@@ -67,7 +67,7 @@
     <div class="overlay">
         <h1>Escape to OceanView Resort</h1>
         <p>Indulge in timeless elegance, breathtaking views, and unparalleled hospitality at the edge of the sea.</p>
-        <a href="jsp/register.jsp" class="btn">Book Now</a>
+        <a href="jsp/register.jsp" class="btn">Book Your Stay !</a>
     </div>
 </section>
 
@@ -83,7 +83,7 @@
         background: url('../images/h7.jpg') center center/cover no-repeat;
         position: relative;
         display: flex;
-        align-items: flex-end; /* move overlay towards bottom */
+        align-items: flex-end;
         justify-content: center;
         color: #fff;
         overflow: hidden;
@@ -95,7 +95,7 @@
         background: rgba(0,0,0,0.4);
         padding: 10px 45px 25px;
         border-radius: 12px;
-        margin-bottom: 25px; /* distance from bottom */
+        margin-bottom: 25px;
         transition: all 0.5s ease;
     }
 
@@ -486,8 +486,8 @@
 <style>
 
     footer {
-        background: #0A194A;
-        color: #D4AF37;
+        background: linear-gradient(135deg, #F5E1A4, #E6C97D);
+        color: #0A194A;
         padding: 30px 20px;
         font-family: Georgia, "Times New Roman", serif;
     }

@@ -29,7 +29,6 @@ public class UserDAO {
             int affected = ps.executeUpdate();
 
             if (affected > 0) {
-                // Get the auto-generated user ID from the database
                 ResultSet keys = ps.getGeneratedKeys();
                 if (keys.next()) {
                     user.setUserId(keys.getInt(1));

@@ -45,7 +45,7 @@ public class LoginServlet extends HttpServlet {
 
             } else {
 
-                resp.sendRedirect(req.getContextPath() + "/reservation");
+                resp.sendRedirect(req.getContextPath() + "/customerDashboard");
             }
 
         } else {

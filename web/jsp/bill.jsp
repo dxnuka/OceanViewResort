@@ -5,6 +5,10 @@
 <head>
   <title>Bill - Reservation ${bill.reservationId}</title>
   <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
     body {
       font-family: 'Segoe UI', sans-serif;
       background: #f5f5f5;
@@ -57,9 +61,36 @@
     .print-btn button:hover {
       background: #1f2e66;
     }
+
+    @media print {
+      .navbar { display: none; }
+      body { margin: 0; }
+      .container { box-shadow: none; }
+    }
+
+    @media print {
+      .navbar {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+      }
+      .container {
+        box-shadow: none;
+        margin: 0;
+        width: 100%;
+        padding: 0;
+        border-radius: 0;
+      }
+      .print-btn {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
+<jsp:include page="/jsp/components/navbar.jsp" />
 <div class="container">
   <h1>OceanView Resort</h1>
   <h2>Bill for Reservation #<c:out value="${bill.reservationId}" /></h2>

@@ -1,6 +1,5 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ page import="com.oceanview.model.User" %>
-<%@ page import="com.oceanview.model.Bill" %>
 <%
   User user = (User) session.getAttribute("loggedUser");
   if (user == null || !"STAFF".equalsIgnoreCase(user.getRole())) {
@@ -24,10 +23,19 @@
     .paid { color: lightgreen; font-weight:bold; }
     .unpaid { color: red; font-weight:bold; }
     form { display:inline; }
-    button { padding:5px 10px; border:none; border-radius:5px; cursor:pointer; }
+    button {
+      padding:5px 10px;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+      margin:2px;
+    }
+    .view-btn { background:#3498db; color:white; }
+    .paid-btn { background:#2ecc71; color:white; }
   </style>
 </head>
 <body>
+<jsp:include page="/jsp/components/navbar.jsp" />
 <div class="container">
   <h1>All Bills</h1>
 
@@ -45,37 +53,45 @@
       <tr>
         <th>Bill ID</th>
         <th>Reservation ID</th>
-        <th>Customer ID</th>
-        <th>Customer Name</th>
+        <th>Customer</th>
         <th>Room</th>
-        <th>Total Amount</th>
+        <th>Total (Rs.)</th>
         <th>Status</th>
-        <th>Created At</th>
-        <th>Action</th>
+        <th>Created</th>
+        <th>Actions</th>
       </tr>
+
       <c:forEach var="bill" items="${bills}">
         <tr>
-          <td><c:out value="${bill.billId}" /></td>
-          <td><c:out value="${bill.reservationId}" /></td>
-          <td><c:out value="${bill.customerId}" /></td>
-          <td><c:out value="${bill.customerName}" /></td>
-          <td><c:out value="${bill.roomNumber}" /></td>
-          <td>Rs. <c:out value="${bill.totalAmount}" /></td>
-          <td class="${bill.status.toLowerCase()}"><c:out value="${bill.status}" /></td>
-          <td><c:out value="${bill.createdAt}" /></td>
+          <td>${bill.billId}</td>
+          <td>${bill.reservationId}</td>
+          <td>${bill.customerName}</td>
+          <td>${bill.roomNumber}</td>
+          <td>${bill.totalAmount}</td>
+          <td class="${bill.status.toLowerCase()}">${bill.status}</td>
+          <td>${bill.createdAt}</td>
           <td>
+
+
+            <a href="${pageContext.request.contextPath}/bill?id=${bill.billId}">
+              <button type="button" class="view-btn">View</button>
+            </a>
+
+
             <c:if test="${bill.status == 'UNPAID'}">
               <form method="post" action="${pageContext.request.contextPath}/bill">
                 <input type="hidden" name="billId" value="${bill.billId}" />
                 <input type="hidden" name="status" value="PAID" />
-                <button>Mark Paid</button>
+                <button class="paid-btn">Mark Paid</button>
               </form>
             </c:if>
+
           </td>
         </tr>
       </c:forEach>
     </table>
   </c:if>
+
   <c:if test="${empty bills}">
     <p style="color:#FFD700;">No bills found.</p>
   </c:if>

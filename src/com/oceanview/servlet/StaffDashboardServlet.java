@@ -22,7 +22,7 @@ public class StaffDashboardServlet extends HttpServlet {
         HttpSession session = request.getSession(false);
         User user = (session != null) ? (User) session.getAttribute("loggedUser") : null;
 
-        // SESSION + ROLE CHECK
+
         if (user == null || !"STAFF".equalsIgnoreCase(user.getRole())) {
             System.out.println("DEBUG: Unauthorized access to staffDashboard, redirecting to login");
             response.sendRedirect(request.getContextPath() + "/jsp/login.jsp");
@@ -31,18 +31,18 @@ public class StaffDashboardServlet extends HttpServlet {
 
         System.out.println("DEBUG: Logged in user: " + user.getFirstName() + " (" + user.getRole() + ")");
 
-        // ====== NEW: STATUS FILTER PARAM ======
+
         String statusFilter = request.getParameter("status");
 
         ReservationDAO reservationDAO = new ReservationDAO();
         List<Reservation> allReservations;
 
         if (statusFilter != null && !statusFilter.isEmpty()) {
-            // Fetch reservations by status
+
             allReservations = reservationDAO.getReservationsByStatus(statusFilter);
             System.out.println("DEBUG: Filtering reservations by status = " + statusFilter);
         } else {
-            // Fetch all reservations
+
             allReservations = reservationDAO.getAllReservationsWithGuestAndRoom();
             System.out.println("DEBUG: Fetching all reservations (no status filter)");
         }
@@ -59,10 +59,10 @@ public class StaffDashboardServlet extends HttpServlet {
             }
         }
 
-        // ====== NEW: SET SELECTED STATUS FOR JSP ======
+
         request.setAttribute("selectedStatus", statusFilter);
 
-        // Pass data to JSP
+
         request.setAttribute("loggedUser", user);
         request.setAttribute("allReservations", allReservations);
 

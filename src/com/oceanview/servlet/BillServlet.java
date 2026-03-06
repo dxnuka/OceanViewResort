@@ -10,7 +10,7 @@ import jakarta.servlet.http.*;
 
 import java.io.IOException;
 
-@WebServlet("/bill")
+@WebServlet({"/bill", "/staffBills"})
 public class BillServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -26,18 +26,18 @@ public class BillServlet extends HttpServlet {
         String idParam = request.getParameter("id");
 
         if (idParam != null) {
-            // Show single bill by BILL ID (not reservation ID)
+
             int billId = Integer.parseInt(idParam);
-            Bill bill = billDAO.getBillById(billId); // <-- UPDATED METHOD
+            Bill bill = billDAO.getBillById(billId);
 
             if (bill != null) {
-                // Only allow owner or staff
+
                 if (user.getUserId() != bill.getCustomerId() && !"STAFF".equalsIgnoreCase(user.getRole())) {
                     response.sendError(HttpServletResponse.SC_FORBIDDEN, "You cannot view this bill.");
                     return;
                 }
 
-                // Compute total including additional charges
+
                 double roomCharge = bill.getRatePerNight() * bill.getNights();
                 double additionalCharges = bill.getAdditionalCharges();
                 double total = roomCharge + additionalCharges;
@@ -53,13 +53,13 @@ public class BillServlet extends HttpServlet {
             }
 
         } else {
-            // Staff view all bills
+
             if (!"STAFF".equalsIgnoreCase(user.getRole())) {
                 response.sendRedirect(request.getContextPath() + "/jsp/login.jsp");
                 return;
             }
 
-            String statusFilter = request.getParameter("status"); // PAID/UNPAID
+            String statusFilter = request.getParameter("status");
             java.util.List<Bill> bills = billDAO.getAllBills(statusFilter);
             request.setAttribute("bills", bills);
             request.setAttribute("selectedStatus", statusFilter);
@@ -70,7 +70,7 @@ public class BillServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // Only staff can update bill status
+
         User user = (User) request.getSession().getAttribute("loggedUser");
         if (user == null || !"STAFF".equalsIgnoreCase(user.getRole())) {
             response.sendRedirect(request.getContextPath() + "/jsp/login.jsp");
@@ -78,7 +78,7 @@ public class BillServlet extends HttpServlet {
         }
 
         int billId = Integer.parseInt(request.getParameter("billId"));
-        String status = request.getParameter("status"); // PAID or UNPAID
+        String status = request.getParameter("status");
 
         BillDAO billDAO = new BillDAO();
         billDAO.updateBillStatus(billId, status);

@@ -27,7 +27,6 @@ public class ReservationServlet extends HttpServlet {
                          HttpServletResponse response)
             throws ServletException, IOException {
 
-        // Check login
         User user = (User) request.getSession().getAttribute("loggedUser");
         if (user == null) {
             response.sendRedirect(request.getContextPath() + "/jsp/login.jsp");
@@ -35,12 +34,11 @@ public class ReservationServlet extends HttpServlet {
         }
         int userId = user.getUserId();
 
-        // All room types
         RoomDAO roomDAO = new RoomDAO();
         List<String> allTypes = roomDAO.getAllRoomTypes();
         request.setAttribute("allTypes", allTypes);
 
-        // Map room type to price
+
         Map<String, Double> prices = new HashMap<>();
         for (String t : allTypes) {
             Double price = roomDAO.getPriceByType(t);
@@ -48,10 +46,10 @@ public class ReservationServlet extends HttpServlet {
         }
         request.setAttribute("prices", prices);
 
-        // Selected type
+
         String type = request.getParameter("type");
 
-        // Check-in/out dates
+
         String checkInStr = request.getParameter("checkIn");
         String checkOutStr = request.getParameter("checkOut");
         List<Room> availableRooms = null;
@@ -67,11 +65,11 @@ public class ReservationServlet extends HttpServlet {
             }
         }
 
-        // User reservations
+
         ReservationDAO reservationDAO = new ReservationDAO();
         List<Reservation> reservations = reservationDAO.getReservationsByUser(userId);
 
-        // Min selectable date
+
         request.setAttribute("minDate", LocalDate.now().plusDays(1));
         request.setAttribute("type", type);
         request.setAttribute("rooms", availableRooms);
@@ -99,16 +97,16 @@ public class ReservationServlet extends HttpServlet {
 
         ReservationDAO reservationDAO = new ReservationDAO();
 
-        // Check availability before creating
+
         if (!reservationDAO.isRoomAvailable(roomId, checkIn, checkOut)) {
             request.setAttribute("error", "Selected room is not available for these dates.");
-            doGet(request, response); // reload page with error
+            doGet(request, response);
             return;
         }
 
         reservationDAO.createReservation(userId, roomId, checkIn, checkOut);
 
-        // Redirect back to the same page to show updated reservations and clear POST
+
         response.sendRedirect(request.getContextPath() + "/reservation?type=" + type);
     }
 }

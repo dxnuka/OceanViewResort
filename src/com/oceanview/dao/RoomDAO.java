@@ -44,7 +44,7 @@ public class RoomDAO {
         return null;
     }
 
-    // Get available rooms between dates
+
     public List<Room> getAvailableRooms(String type, Date checkIn, Date checkOut) {
         List<Room> rooms = new ArrayList<>();
         String sql = "SELECT * FROM rooms r WHERE r.type=? " +
@@ -78,7 +78,7 @@ public class RoomDAO {
         return rooms;
     }
 
-    // Get a single room by ID
+
     public Room getRoomById(int roomId) {
         String sql = "SELECT * FROM rooms WHERE room_id=?";
         try (Connection con = DBConnection.getConnection();
@@ -99,6 +99,6 @@ public class RoomDAO {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        return null; // not found
+        return null;
     }
 }
